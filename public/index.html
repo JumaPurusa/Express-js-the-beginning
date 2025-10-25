@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Get Posts</title>
+    <style>
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; padding: 24px; }
+        button { padding: 8px 12px; font-size: 16px; }
+        #posts { margin-top: 16px; max-width: 800px; }
+        .post { padding: 10px 12px; border: 1px solid #e0e0e0; border-radius: 6px; margin-bottom: 10px; background: #fafafa; }
+        .title { font-weight: 600; margin-bottom: 6px; }
+        .body { color: #333; }
+        .meta { font-size: 12px; color: #666; margin-bottom: 8px; }
+        .loading, .error { margin-top: 12px; color: #555; }
+        .error { color: #b00020; }
+    </style>
+</head>
+<body>
+
+    <form id="add-post-form">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title"/><br /><br />
+        <button type="submit">Add Post</button>
+    </form>
+    <br />
+    <br />
+    <button id="get-posts-btn">get Posts</button>
+    <div id="output" aria-live="polite"></div>
+
+    <script src="./js/main.js"></script>
+    <!-- <script>
+        (function () {
+            const btn = document.getElementById('getPostsBtn');
+            const postsContainer = document.getElementById('posts');
+
+            function clear() {
+                postsContainer.innerHTML = '';
+            }
+
+            function showLoading() {
+                clear();
+                const el = document.createElement('div');
+                el.className = 'loading';
+                el.textContent = 'Loading posts…';
+                postsContainer.appendChild(el);
+            }
+
+            function showError(message) {
+                clear();
+                const el = document.createElement('div');
+                el.className = 'error';
+                el.textContent = message;
+                postsContainer.appendChild(el);
+            }
+
+            function renderPosts(items) {
+                clear();
+                if (!items || items.length === 0) {
+                    const el = document.createElement('div');
+                    el.textContent = 'No posts found.';
+                    postsContainer.appendChild(el);
+                    return;
+                }
+                const fragment = document.createDocumentFragment();
+                items.forEach(item => {
+                    const card = document.createElement('article');
+                    card.className = 'post';
+
+                    const meta = document.createElement('div');
+                    meta.className = 'meta';
+                    meta.textContent = 'Post ID: ' + (item.id ?? '') + (item.userId ? ' • User: ' + item.userId : '');
+                    card.appendChild(meta);
+
+                    const title = document.createElement('div');
+                    title.className = 'title';
+                    title.textContent = item.title ?? '';
+                    card.appendChild(title);
+
+                    const body = document.createElement('div');
+                    body.className = 'body';
+                    body.textContent = item.body ?? '';
+                    card.appendChild(body);
+
+                    fragment.appendChild(card);
+                });
+                postsContainer.appendChild(fragment);
+            }
+
+            async function fetchPosts() {
+                // Example public API — replace URL with your own API endpoint if needed.
+                const url = 'https://jsonplaceholder.typicode.com/posts';
+                try {
+                    btn.disabled = true;
+                    showLoading();
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error('Network error: ' + res.status);
+                    const data = await res.json();
+                    // show first 10 posts for brevity
+                    renderPosts(Array.isArray(data) ? data.slice(0, 10) : []);
+                } catch (err) {
+                    showError('Failed to load posts. ' + (err.message || ''));
+                } finally {
+                    btn.disabled = false;
+                }
+            }
+
+            btn.addEventListener('click', fetchPosts);
+        })();
+    </script> -->
+</body>
+</html>

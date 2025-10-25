@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About — ApiDev</title>
+    <meta name="description" content="About ApiDev — mission, values and team." />
+    <style>
+        :root{
+            --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#4fd1c5; --glass: rgba(255,255,255,0.03);
+            --radius:12px; --max:1100px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0; background:linear-gradient(180deg,#071226 0%, var(--bg) 100%);
+            color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+            display:flex; align-items:flex-start; justify-content:center; padding:36px;
+        }
+        .wrap{width:100%; max-width:var(--max);}
+        header{
+            display:flex; gap:18px; align-items:center; justify-content:space-between; margin-bottom:28px;
+        }
+        .brand{display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit;}
+        .logo{
+            width:48px;height:48px; display:inline-grid; place-items:center; border-radius:10px;
+            background:linear-gradient(135deg,var(--accent),#2bb5ff); color:#042129; font-weight:700;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.5), inset 0 -2px 6px rgba(255,255,255,0.06);
+        }
+        nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.95rem}
+        nav a:hover{color:#fff}
+        main{display:grid; gap:20px}
+        .hero{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+            padding:28px; border-radius:var(--radius); display:flex; gap:24px; align-items:center;
+            box-shadow:0 6px 20px rgba(2,6,23,0.6);
+        }
+        .hero-text{flex:1}
+        h1{margin:0 0 8px 0; font-size:1.6rem; line-height:1.1}
+        p.lead{margin:0;color:var(--muted); font-size:1rem}
+        .hero-cta{margin-top:14px}
+        .btn{
+            display:inline-block; background:var(--accent); color:#042129; padding:10px 14px; border-radius:10px;
+            text-decoration:none; font-weight:600; box-shadow: 0 6px 18px rgba(79,209,197,0.14);
+        }
+        .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:6px}
+        .card{
+            background:var(--card); padding:16px; border-radius:12px; color:#dbeaf0;
+            box-shadow: 0 8px 30px rgba(3,9,25,0.6);
+        }
+        .card h3{margin:0 0 8px 0; font-size:1.05rem}
+        .muted{color:var(--muted); font-size:0.95rem}
+        section{margin-top:12px}
+        .team-grid{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+        .person{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:14px; border-radius:12px;
+            display:flex; gap:12px; align-items:center;
+        }
+        .avatar{
+            width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#2bb5ff,#4fd1c5);
+            display:grid; place-items:center; font-weight:700; color:#042129; font-size:1.05rem;
+            flex-shrink:0;
+        }
+        .meta small{display:block;color:var(--muted); font-size:0.85rem}
+        footer{margin-top:22px; color:var(--muted); font-size:0.9rem; text-align:center}
+        @media (max-width:640px){
+            body{padding:18px}
+            .hero{flex-direction:column; align-items:stretch}
+            .logo{width:44px;height:44px}
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap" role="document">
+        <header role="banner">
+            <a href="/" class="brand" aria-label="ApiDev home">
+                <span class="logo">AD</span>
+                <div>
+                    <div style="font-weight:700">ApiDev</div>
+                    <div style="font-size:0.82rem;color:var(--muted)">Fast, reliable APIs</div>
+                </div>
+            </a>
+            <nav role="navigation" aria-label="Primary">
+                <a href="/">Home</a>
+                <a href="/public/about.html" aria-current="page" style="color:#fff">About</a>
+                <a href="/public/contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main role="main">
+            <section class="hero" aria-labelledby="about-heading">
+                <div class="hero-text">
+                    <h1 id="about-heading">We build APIs that developers love</h1>
+                    <p class="lead">ApiDev ships high-performance, well-documented APIs and tools that simplify building, testing, and scaling your services.</p>
+                    <div class="hero-cta">
+                        <a class="btn" href="/docs/index.html">Explore docs</a>
+                        <a href="/public/contact.html" style="margin-left:10px;color:var(--muted); text-decoration:none">Get in touch →</a>
+                    </div>
+                </div>
+                <div style="width:240px;max-width:40%">
+                    <!-- simple inline SVG illustration -->
+                    <svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                                <stop offset="0" stop-color="#4fd1c5"/>
+                                <stop offset="1" stop-color="#2bb5ff"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="6" y="6" width="108" height="108" rx="14" fill="url(#g)" opacity="0.12"/>
+                        <g fill="#fff" opacity="0.9">
+                            <rect x="18" y="34" width="84" height="8" rx="3"/>
+                            <rect x="18" y="52" width="62" height="8" rx="3"/>
+                            <rect x="18" y="70" width="48" height="8" rx="3"/>
+                            <circle cx="88" cy="34" r="6"/>
+                            <circle cx="88" cy="52" r="6"/>
+                            <circle cx="88" cy="70" r="6"/>
+                        </g>
+                    </svg>
+                </div>
+            </section>
+
+            <section aria-label="Quick facts about ApiDev" class="cards" role="region">
+                <div class="card">
+                    <h3>Mission</h3>
+                    <p class="muted">Deliver simple, secure APIs and developer tools that reduce time-to-production and operational overhead.</p>
+                </div>
+                <div class="card">
+                    <h3>What we value</h3>
+                    <p class="muted">Reliability, clear documentation, observability, and developer experience across the stack.</p>
+                </div>
+                <div class="card">
+                    <h3>Built for teams</h3>
+                    <p class="muted">Flexible hosting options, SDKs, and a predictable release cadence to support growth.</p>
+                </div>
+            </section>
+
+            <section aria-labelledby="team-heading">
+                <h2 id="team-heading" style="margin:14px 0 8px 0">Team</h2>
+                <p class="muted" style="margin:0 0 12px 0">A small cross-functional team focused on reliability and developer productivity.</p>
+
+                <div class="team-grid">
+                    <div class="person" role="article" aria-label="Alex Parker — Engineering">
+                        <div class="avatar" aria-hidden="true">AP</div>
+                        <div class="meta">
+                            <div style="font-weight:700">Alex Parker</div>
+                            <small>Head of Engineering — API design, reliability</small>
+                        </div>
+                    </div>
+
+                    <div class="person" role="article" aria-label="Samira Khan — Product">
+                        <div class="avatar" aria-hidden="true">SK</div>
+                        <div class="meta">
+                            <div style="font-weight:700">Samira Khan</div>
+                            <small>Product Lead — developer experience & docs</small>
+                        </div>
+                    </div>
+
+                    <div class="person" role="article" aria-label="Diego Ruiz — Ops">
+                        <div class="avatar" aria-hidden="true">DR</div>
+                        <div class="meta">
+                            <div style="font-weight:700">Diego Ruiz</div>
+                            <small>Platform & Ops — reliability, monitoring</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-label="Call to action" style="margin-top:16px" role="region">
+                <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                    <div>
+                        <h3 style="margin:0 0 6px 0">Ready to build?</h3>
+                        <p class="muted" style="margin:0">Start with our quickstart or reach out for an integration discussion.</p>
+                    </div>
+                    <div>
+                        <a class="btn" href="/docs/getting-started.html">Quickstart</a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer role="contentinfo">
+            <div>© <time datetime="2025">2025</time> ApiDev · <span class="muted">Privacy · Terms</span></div>
+        </footer>
+    </div>
+</body>
+</html>
